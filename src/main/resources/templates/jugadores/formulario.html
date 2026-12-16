@@ -42,8 +42,26 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Equipo (texto)</label>
-                <input type="text" class="form-control" th:field="*{nombreEquipo}" required>
+                <label class="form-label">Equipo</label>
+                <select name="equipo">
+                    <option th:each="op : ${equipo}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${jugador.equipo != null and jugador.equipo.id == op.id}"
+                    ></option> //////
+                </select>
+            </div>
+
+            <!-- Borrar en caso de edición (apartado Nickname) -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <select name="perfil">
+                    <option th:each="op : ${perfil}"
+                            th:value="${op.id}"
+                            th:text="${op.nickname}"
+                            th:selected="${jugador.perfil != null and jugador.perfil.id == op.id}"
+                    ></option> //////
+                </select>
             </div>
 
             <button type="submit" class="btn btn-primary">Guardar</button>

@@ -1,7 +1,10 @@
 package com.jr.arenagg.controller;
 
 import com.jr.arenagg.model.Jugador;
+import com.jr.arenagg.model.PerfilGamer;
+import com.jr.arenagg.service.EquipoService;
 import com.jr.arenagg.service.JugadorService;
+import com.jr.arenagg.service.PerfilGamerService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -11,9 +14,13 @@ import org.springframework.web.bind.annotation.*;
 public class JugadorVistaController {
 
     private JugadorService jugadorService;
+    private EquipoService equipoService;//////
+    private PerfilGamerService perfilGamerService;
 
-    public JugadorVistaController(JugadorService jugadorService){
+    public JugadorVistaController(JugadorService jugadorService, EquipoService equipoService, PerfilGamerService perfilGamerService){
         this.jugadorService = jugadorService;
+        this.equipoService = equipoService;//////
+        this.perfilGamerService = perfilGamerService; //////
     }
 
     //LISTA
@@ -27,6 +34,8 @@ public class JugadorVistaController {
     @GetMapping("/nuevo")
     public String nuevo(Model model){
         model.addAttribute("jugador", new Jugador());
+        model.addAttribute("equipo", equipoService.traerTodos()); //////
+        model.addAttribute("perfil", perfilGamerService.traerTodos()); //////
         return "jugadores/formulario";
     }
 
@@ -36,6 +45,8 @@ public class JugadorVistaController {
         return jugadorService.traerUno(id)
                 .map(jugador -> {
                     model.addAttribute("jugador", jugador);
+                    model.addAttribute("equipo", equipoService.traerTodos());//////
+                    model.addAttribute("perfil", perfilGamerService.traerTodos()); //////
                     return "jugadores/formulario";
                 })
                 .orElse("redirect:/jugadores");

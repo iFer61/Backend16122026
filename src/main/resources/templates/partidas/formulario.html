@@ -41,6 +41,44 @@
                 <input type="text" class="form-control" th:field="*{resultado}" required>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label">Equipo Local</label>
+                <select name="equipo_local">
+                    <option th:each="op : ${equipo_local}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.equipo != null and partida.equipo.id == op.id}"
+                    ></option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Equipo Local</label>
+                <select name="equipo_visitante">
+                    <option th:each="op : ${equipo_visitante}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.equipo != null and partida.equipo.id == op.id}"
+                    ></option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Torneo</label>
+                <select name="torneo">
+                    <option th:each="op : ${torneo}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.torneo != null and partida.torneo.id == op.id}"
+                    ></option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Equipo Visitante</label>
+
+            </div>
+
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a class="btn btn-secondary" th:href="@{/partidas}">Cancelar</a>
         </form>

@@ -1,6 +1,7 @@
 package com.jr.arenagg.controller;
 
 import com.jr.arenagg.model.Equipo;
+import com.jr.arenagg.service.EntrenadorService;
 import com.jr.arenagg.service.EquipoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,9 +12,11 @@ import org.springframework.web.bind.annotation.*;
 public class EquipoVistaController {
 
     private EquipoService equipoService;
+    private EntrenadorService entrenadorService;
 
-    public EquipoVistaController(EquipoService equipoService){
+    public EquipoVistaController(EquipoService equipoService, EntrenadorService entrenadorService){
         this.equipoService = equipoService;
+        this.entrenadorService = entrenadorService;
     }
 
     //LISTA
@@ -27,6 +30,7 @@ public class EquipoVistaController {
     @GetMapping("/nuevo")
     public String nuevo(Model model){
         model.addAttribute("equipo", new Equipo());
+        model.addAttribute("entrenador", entrenadorService.traerTodos());
         return "equipos/formulario";
     }
 
@@ -36,6 +40,8 @@ public class EquipoVistaController {
         return equipoService.traerUno(id)
                 .map(equipo -> {
                     model.addAttribute("equipo", equipo);
+                    model.addAttribute("entrenador", entrenadorService.traerTodos());
+
                     return "equipos/formulario";
                 })
                 .orElse("redirect:/equipos");

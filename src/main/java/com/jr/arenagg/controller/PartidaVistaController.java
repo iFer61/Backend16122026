@@ -1,7 +1,11 @@
 package com.jr.arenagg.controller;
 
+import com.jr.arenagg.model.Equipo;
 import com.jr.arenagg.model.Partida;
+import com.jr.arenagg.model.Torneo;
+import com.jr.arenagg.service.EquipoService;
 import com.jr.arenagg.service.PartidaService;
+import com.jr.arenagg.service.TorneoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -11,9 +15,13 @@ import org.springframework.web.bind.annotation.*;
 public class PartidaVistaController {
 
     private PartidaService partidaService;
+    private EquipoService equipoService;
+    private TorneoService torneoService;
 
-    public PartidaVistaController(PartidaService partidaService){
+    public PartidaVistaController(PartidaService partidaService, EquipoService equipoService, TorneoService torneoService){
         this.partidaService = partidaService;
+        this.equipoService = equipoService;
+        this.torneoService = torneoService;
     }
 
     //LISTA
@@ -27,6 +35,10 @@ public class PartidaVistaController {
     @GetMapping("/nuevo")
     public String nuevo(Model model){
         model.addAttribute("partida", new Partida());
+        model.addAttribute("equipo_local", equipoService.traerTodos());
+        model.addAttribute("equipo_visitante", equipoService.traerTodos());
+        model.addAttribute("torneo", torneoService.traerTodos());
+
         return "partidas/formulario";
     }
 
@@ -36,6 +48,9 @@ public class PartidaVistaController {
         return partidaService.traerUno(id)
                 .map(partida -> {
                     model.addAttribute("partida", partida);
+                    model.addAttribute("equipo_local", equipoService.traerTodos());
+                    model.addAttribute("equipo_visitante", equipoService.traerTodos());
+                    model.addAttribute("torneo", torneoService.traerTodos());
                     return "partidas/formulario";
                 })
                 .orElse("redirect:/partidas");

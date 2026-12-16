@@ -15,4 +15,12 @@ public class Equipo {
 
     // PASO 2: ver la lista de jugadores desde el equipo (las dos partes)
     // ACTIVIDAD: cada equipo tiene un entrenador (uno a uno)
+
+    //ACTIVIDAD:
+
+    @OneToOne
+    @JoinColumn(name="entrenador_id")
+    private Entrenador entrenador;
+
 }
+
