@@ -41,6 +41,17 @@
                 <input type="number" class="form-control" th:field="*{aporte}" step="0.01">
             </div>
 
+            <div class="mb-3">
+                <label class="form-label">Equipos patrocinados</label>
+                <select class="form-select" th:field="*{equipos}" multiple size="4">
+                    <option th:each="op : ${equipos}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}">
+                    </option>
+                </select>
+                <div class="form-text">Mantén presionado para seleccionar varios equipos.</div>
+            </div>
+
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a class="btn btn-secondary" th:href="@{/patrocinadores}">Cancelar</a>
         </form>

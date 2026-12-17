@@ -1,6 +1,7 @@
 package com.jr.arenagg.controller;
 
 import com.jr.arenagg.model.Patrocinador;
+import com.jr.arenagg.service.EquipoService;
 import com.jr.arenagg.service.PatrocinadorService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,9 +12,11 @@ import org.springframework.web.bind.annotation.*;
 public class PatrocinadorVistaController {
 
     private PatrocinadorService patrocinadorService;
+    private EquipoService equipoService;
 
-    public PatrocinadorVistaController(PatrocinadorService patrocinadorService){
+    public PatrocinadorVistaController(PatrocinadorService patrocinadorService, EquipoService equipoService){
         this.patrocinadorService = patrocinadorService;
+        this.equipoService = equipoService;
     }
 
     //LISTA
@@ -27,6 +30,7 @@ public class PatrocinadorVistaController {
     @GetMapping("/nuevo")
     public String nuevo(Model model){
         model.addAttribute("patrocinador", new Patrocinador());
+        model.addAttribute("equipos", equipoService.traerTodos());
         return "patrocinadores/formulario";
     }
 
@@ -36,6 +40,7 @@ public class PatrocinadorVistaController {
         return patrocinadorService.traerUno(id)
                 .map(patrocinador -> {
                     model.addAttribute("patrocinador", patrocinador);
+                    model.addAttribute("equipos", equipoService.traerTodos());
                     return "patrocinadores/formulario";
                 })
                 .orElse("redirect:/patrocinadores");

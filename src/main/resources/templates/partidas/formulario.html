@@ -43,40 +43,38 @@
 
             <div class="mb-3">
                 <label class="form-label">Equipo Local</label>
-                <select name="equipo_local">
+                <select name="equipoLocal" class="form-select">
+                    <option value="">-- Selecciona equipo local --</option>
                     <option th:each="op : ${equipo_local}"
                             th:value="${op.id}"
                             th:text="${op.nombre}"
-                            th:selected="${partida.equipo != null and partida.equipo.id == op.id}"
-                    ></option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Equipo Local</label>
-                <select name="equipo_visitante">
-                    <option th:each="op : ${equipo_visitante}"
-                            th:value="${op.id}"
-                            th:text="${op.nombre}"
-                            th:selected="${partida.equipo != null and partida.equipo.id == op.id}"
-                    ></option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Torneo</label>
-                <select name="torneo">
-                    <option th:each="op : ${torneo}"
-                            th:value="${op.id}"
-                            th:text="${op.nombre}"
-                            th:selected="${partida.torneo != null and partida.torneo.id == op.id}"
-                    ></option>
+                            th:selected="${partida.equipoLocal != null and partida.equipoLocal.id == op.id}">
+                    </option>
                 </select>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Equipo Visitante</label>
+                <select name="equipoVisitante" class="form-select">
+                    <option value="">-- Selecciona equipo visitante --</option>
+                    <option th:each="op : ${equipo_visitante}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.equipoVisitante != null and partida.equipoVisitante.id == op.id}">
+                    </option>
+                </select>
+            </div>
 
+            <div class="mb-3">
+                <label class="form-label">Torneo</label>
+                <select name="torneo" class="form-select">
+                    <option value="">-- Selecciona torneo --</option>
+                    <option th:each="op : ${torneo}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.torneo != null and partida.torneo.id == op.id}">
+                    </option>
+                </select>
             </div>
 
             <button type="submit" class="btn btn-primary">Guardar</button>

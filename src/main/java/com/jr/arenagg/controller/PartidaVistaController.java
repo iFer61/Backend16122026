@@ -1,8 +1,6 @@
 package com.jr.arenagg.controller;
 
-import com.jr.arenagg.model.Equipo;
 import com.jr.arenagg.model.Partida;
-import com.jr.arenagg.model.Torneo;
 import com.jr.arenagg.service.EquipoService;
 import com.jr.arenagg.service.PartidaService;
 import com.jr.arenagg.service.TorneoService;
